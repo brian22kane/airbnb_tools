@@ -1,0 +1,13 @@
+# Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# IDEs
+.idea/
+.vscode/
+
+# Ignore sensitive keys if any are ever hardcoded (we should move apify token to env later)
+.env
