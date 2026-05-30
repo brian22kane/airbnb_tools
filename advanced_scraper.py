@@ -12,7 +12,7 @@ from mcp.client.session import ClientSession
 
 # --- CONFIGURATION ---
 APIFY_TOKEN = os.environ.get("APIFY_TOKEN")
-AIRBNB_ACTOR = "tri_angle~airbnb-scraper" 
+AIRBNB_ACTOR = "automation-lab~airbnb-listing" 
 VRBO_ACTOR = "parseforge~vrbo-scraper"
 
 # Search Criteria
@@ -169,7 +169,8 @@ def main():
         "checkOut": checkout_date,
         "minBedrooms": MIN_BEDS,
         "adults": GUESTS,
-        "maxListings": MAX_LISTINGS_PER_PLATFORM
+        "maxListings": MAX_LISTINGS_PER_PLATFORM,
+        "simple": True
     }
     ab_items = run_apify_actor(AIRBNB_ACTOR, airbnb_payload)
     ab_prices = extract_prices(ab_items, "airbnb")
